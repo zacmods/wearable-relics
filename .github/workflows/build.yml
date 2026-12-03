@@ -1,0 +1,43 @@
+# Builds both editions on every push and pull request.
+# The finished files appear under the run's "Artifacts" section on GitHub
+# (Actions tab -> latest run):
+#   "Wearable-Relics-jar"     -> the Java (Fabric) mod .jar
+#   "Wearable-Relics-mcaddon" -> the Bedrock add-on .mcaddon
+
+name: build
+on: [pull_request, push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: capture build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Wearable-Relics-jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+      - name: build bedrock add-on
+        run: |
+          python3 bedrock/build_packs.py . build/bedrock
+          cd build/bedrock
+          zip -qr ../Wearable-Relics.mcaddon "Wearable Relics BP" "Wearable Relics RP"
+      - name: capture bedrock add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: Wearable-Relics-mcaddon
+          path: build/Wearable-Relics.mcaddon

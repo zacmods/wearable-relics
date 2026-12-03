@@ -1,0 +1,28 @@
+{
+  "parent": "wearablerelics:beacon_amulet",
+  "criteria": {
+    "upgrade": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/upgrade"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.wearablerelics.level_two.title"
+    },
+    "description": {
+      "translate": "advancements.wearablerelics.level_two.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "upgrade"
+    ]
+  ]
+}

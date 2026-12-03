@@ -1,0 +1,63 @@
+{
+  "parent": "wearablerelics:beacon_amulet",
+  "criteria": {
+    "retune_haste": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_haste"
+      }
+    },
+    "retune_jump_boost": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_jump_boost"
+      }
+    },
+    "retune_regeneration": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_regeneration"
+      }
+    },
+    "retune_resistance": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_resistance"
+      }
+    },
+    "retune_speed": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_speed"
+      }
+    },
+    "retune_strength": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "wearablerelics:beacon_amulet/retune_strength"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wearablerelics:beacon_amulet"
+    },
+    "title": {
+      "translate": "advancements.wearablerelics.change_effect.title"
+    },
+    "description": {
+      "translate": "advancements.wearablerelics.change_effect.description"
+    },
+    "frame": "task"
+  },
+  "requirements": [
+    [
+      "retune_haste",
+      "retune_jump_boost",
+      "retune_regeneration",
+      "retune_resistance",
+      "retune_speed",
+      "retune_strength"
+    ]
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "wearablerelics:empty_amulet",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wearablerelics:beacon_amulet"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wearablerelics:beacon_amulet"
+    },
+    "title": {
+      "translate": "advancements.wearablerelics.beacon_amulet.title"
+    },
+    "description": {
+      "translate": "advancements.wearablerelics.beacon_amulet.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

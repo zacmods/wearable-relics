@@ -1,0 +1,32 @@
+{
+  "parent": "wearablerelics:empty_amulet",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wearablerelics:totem_amulet"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wearablerelics:totem_amulet"
+    },
+    "title": {
+      "translate": "advancements.wearablerelics.totem_amulet.title"
+    },
+    "description": {
+      "translate": "advancements.wearablerelics.totem_amulet.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ]
+}

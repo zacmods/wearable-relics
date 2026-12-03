@@ -1,0 +1,124 @@
+{
+  "namespace": "hud",
+
+  // Totem Amulet indicator, shown just left of the hearts while a Totem Amulet is worn.
+  // The add-on's script sends a title containing "wr:totem" whenever that changes. The hidden
+  // "wr_data" panel keeps the last such title, so other titles never make the icon flicker.
+  // The label shows whatever followed the key: the icon character (U+E900) or nothing.
+  "wr_totem_indicator": {
+    "type": "label",
+    "$wr_key": "wr:totem",
+    "text": "#text",
+    "color": [1.0, 1.0, 1.0],
+    "shadow": false,
+    "localize": false,
+    "enable_profanity_filter": false,
+    "layer": 5,
+    "controls": [
+      {
+        "wr_data": {
+          "type": "panel",
+          "size": [0, 0],
+          "property_bag": {
+            "#preserved_text": ""
+          },
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_name": "#hud_title_text_string",
+              "binding_name_override": "#preserved_text",
+              "binding_condition": "visibility_changed"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - $wr_key) = #hud_title_text_string))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ],
+    "bindings": [
+      {
+        "binding_type": "view",
+        "source_control_name": "wr_data",
+        "source_property_name": "(#preserved_text - $wr_key)",
+        "target_property_name": "#text"
+      }
+    ]
+  },
+
+  // The signal titles are never shown on screen: hide the normal title while it carries the key.
+  "hud_title_text": {
+    "$wr_title_key": "wr:totem",
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#hud_title_text_string - $wr_title_key) = #hud_title_text_string)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  // Classic layout: hearts sit above the left half of the hotbar.
+  "centered_gui_elements_at_bottom_middle": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "wr_totem_indicator@hud.wr_totem_indicator": {
+              "anchor_from": "bottom_left",
+              "anchor_to": "bottom_left",
+              "offset": [-12, -31]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  // Touch controls with the classic layout.
+  "centered_gui_elements_at_bottom_middle_touch": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "wr_totem_indicator@hud.wr_totem_indicator": {
+              "anchor_from": "bottom_left",
+              "anchor_to": "bottom_left",
+              "offset": [-12, -31]
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  // Pocket layout: hearts sit in the top-left corner, so the icon goes just after the first row.
+  "not_centered_gui_elements": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "wr_totem_indicator@hud.wr_totem_indicator": {
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "offset": [84, 2]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
