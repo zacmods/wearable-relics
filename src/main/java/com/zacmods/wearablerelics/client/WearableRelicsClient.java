@@ -7,10 +7,9 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
@@ -31,7 +30,7 @@ public class WearableRelicsClient implements ClientModInitializer {
 				WearableRelics.id("totem_amulet_indicator"), WearableRelicsClient::extractIcon);
 	}
 
-	private static void extractIcon(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	private static void extractIcon(GuiGraphicsExtractor graphics) {
 		Minecraft minecraft = Minecraft.getInstance();
 		Player player = minecraft.player;
 
@@ -46,6 +45,6 @@ public class WearableRelicsClient implements ClientModInitializer {
 
 		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP;
 		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ICON, x, y, SIZE, SIZE);
+		graphics.blitSprite(GuiPipeline.TEXTURED, ICON, x, y, SIZE, SIZE);
 	}
 }
