@@ -52,7 +52,7 @@ Any chain works, iron or copper. The recipe shows in your recipe book once you p
 | Block of Diamond | Strength |
 
 ## Requirements
-- Minecraft **26.3**, Fabric Loader
+- Minecraft **26.4**, Fabric Loader
 - [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 - [Trinkets Updated](https://www.curseforge.com/minecraft/mc-mods/trinkets-updated) (adds the Necklace and Pendant slots)
 
