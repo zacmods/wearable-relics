@@ -2,18 +2,18 @@
 
 By ZacMods. Turns a Totem of Undying or a Beacon into a wearable amulet.
 
-- **Java Edition (Fabric 26.3):** the project at the top of this repo. Amulets go in Trinkets slots. Store text: `CURSEFORGE.md`.
+- **Java Edition (Fabric 26.4):** the project at the top of this repo. Amulets go in Trinkets slots. Store text: `CURSEFORGE.md`.
 - **Bedrock Edition (26.60+):** generated from the `bedrock/` folder. Amulets go in armor slots. Store text: `bedrock/CURSEFORGE.md`.
 
 ## Getting the builds
 GitHub builds both editions automatically on every push (the **Actions** tab). Open the latest finished run and download from *Artifacts*:
-- **Wearable-Relics-jar**: contains `wearable-relics-1.0.0+26.3.jar`, the file you upload to CurseForge.
+- **Wearable-Relics-jar**: contains `wearable-relics-1.0.0+26.4.jar`, the file you upload to CurseForge.
 - **Wearable-Relics-mcaddon**: contains `Wearable-Relics.mcaddon`, the Bedrock add-on for CurseForge or MCPEDL.
 
 To build locally instead, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`.
 
 ## CurseForge upload settings
-- Loader: **Fabric**. Game version: **26.3**. Java: **25**. Environment: **Client and Server**.
+- Loader: **Fabric**. Game version: **26.4**. Java: **25**. Environment: **Client and Server**.
 - Relations: Fabric API (Required Dependency), Trinkets Updated (Required Dependency).
 
 ## Bedrock source (`bedrock/`)
