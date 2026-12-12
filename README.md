@@ -32,11 +32,11 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 | `src/main/java/.../WearableRelics.java` | Mod entry point and creative menu entries |
 | `src/main/java/.../TotemAmuletHandler.java` | Saves the wearer from death and empties the amulet |
 | `src/main/java/.../client/WearableRelicsClient.java` | The totem icon beside the hearts |
-| `src/main/java/.../client/ChestplateAwareElement.java` | Moves the worn necklace out onto a chestplate when one is worn |
+| `src/main/java/.../client/ChestplateAwareElement.java` | Moves the worn Beacon necklace out onto a chestplate when one is worn |
 | `src/main/java/.../item/BeaconAmuletItem.java` | Applies the effect while worn and removes it when taken off |
 | `src/main/resources/data/wearablerelics/recipe/` | All recipes (crafting and smithing) |
 | `src/main/resources/data/trinkets/` | Adds the Necklace and Pendant slots to players |
-| `src/main/resources/assets/wearablerelics/trinkets/` | How each amulet is drawn on the player's chest |
+| `src/main/resources/assets/wearablerelics/trinkets/` | How the Beacon Amulet is drawn on the player's chest (the Totem Amulet is only shown beside the hearts; its model is still used by the Bedrock build) |
 | `src/main/resources/data/wearablerelics/advancement/` | Recipe book unlock for the Empty Amulet, and the Wearable Relics advancement tab that teaches the recipes |
 
 ## Things to test in-game first
@@ -46,7 +46,7 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 4. Upgrade it with a Nether Star and check that the effect becomes level II and the amulet shimmers.
 5. Pick up a chain: the Empty Amulet should appear in the recipe book, and a Wearable Relics tab should appear in Advancements (L).
 6. Wear a Totem Amulet in Survival: a small totem icon should appear just left of your hearts, and disappear once it saves you.
-7. Wear both and check that both necklaces show on your character in third person (F5), with and without a chestplate (and with an Elytra).
+7. Wear both and check in third person (F5) that only the Beacon Amulet shows on your chest, with and without a chestplate (and with an Elytra).
 
 ## Minecraft versions
 

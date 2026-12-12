@@ -19,7 +19,7 @@ Wear it in the **Pendant** slot to get one beacon effect, wherever you are.
 - It starts at **level I**. Add a **Nether Star** at a Smithing Table to upgrade it to **level II**. Level II amulets shimmer.
 - You can change the effect at any time at a Smithing Table by using a different block. Changing the effect keeps the amulet's level.
 
-You can wear both amulets at the same time, and both show on your character.
+You can wear both amulets at the same time. The Beacon Amulet shows on your character's chest; the Totem Amulet shows as the icon beside your hearts instead.
 
 ## Crafting
 

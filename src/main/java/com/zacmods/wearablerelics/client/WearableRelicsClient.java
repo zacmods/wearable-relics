@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Client side: shows a small Totem Amulet icon just left of the health hearts while one is worn,
- * and lets the worn necklaces sit on top of a chestplate.
+ * and lets the worn Beacon necklace sit on top of a chestplate.
  */
 public class WearableRelicsClient implements ClientModInitializer {
 	private static final Identifier ICON = WearableRelics.id("hud/totem_amulet");
