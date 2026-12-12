@@ -3,6 +3,7 @@ package com.zacmods.wearablerelics.client;
 import com.zacmods.wearablerelics.ModItems;
 import com.zacmods.wearablerelics.WearableRelics;
 import eu.pb4.trinkets.api.TrinketsApi;
+import eu.pb4.trinkets.api.client.renderer.element.TrinketRenderElements;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
@@ -14,7 +15,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Client side: shows a small Totem Amulet icon just left of the health hearts while one is worn.
+ * Client side: shows a small Totem Amulet icon just left of the health hearts while one is worn,
+ * and lets the worn necklaces sit on top of a chestplate.
  */
 public class WearableRelicsClient implements ClientModInitializer {
 	private static final Identifier ICON = WearableRelics.id("hud/totem_amulet");
@@ -26,6 +28,10 @@ public class WearableRelicsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		// Lets the files in assets/wearablerelics/trinkets/ draw the necklaces on top of a chestplate.
+		TrinketRenderElements.ID_MAPPER.put(WearableRelics.id("chestplate_aware"), ChestplateAwareElement.CODEC);
+
+
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HEALTH_BAR,
 				WearableRelics.id("totem_amulet_indicator"), WearableRelicsClient::extractIcon);
 	}

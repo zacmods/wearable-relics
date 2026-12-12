@@ -32,6 +32,7 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 | `src/main/java/.../WearableRelics.java` | Mod entry point and creative menu entries |
 | `src/main/java/.../TotemAmuletHandler.java` | Saves the wearer from death and empties the amulet |
 | `src/main/java/.../client/WearableRelicsClient.java` | The totem icon beside the hearts |
+| `src/main/java/.../client/ChestplateAwareElement.java` | Moves the worn necklace out onto a chestplate when one is worn |
 | `src/main/java/.../item/BeaconAmuletItem.java` | Applies the effect while worn and removes it when taken off |
 | `src/main/resources/data/wearablerelics/recipe/` | All recipes (crafting and smithing) |
 | `src/main/resources/data/trinkets/` | Adds the Necklace and Pendant slots to players |
@@ -45,7 +46,7 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 4. Upgrade it with a Nether Star and check that the effect becomes level II and the amulet shimmers.
 5. Pick up a chain: the Empty Amulet should appear in the recipe book, and a Wearable Relics tab should appear in Advancements (L).
 6. Wear a Totem Amulet in Survival: a small totem icon should appear just left of your hearts, and disappear once it saves you.
-7. Wear both and check that both necklaces show on your character in third person (F5).
+7. Wear both and check that both necklaces show on your character in third person (F5), with and without a chestplate (and with an Elytra).
 
 ## Minecraft versions
 

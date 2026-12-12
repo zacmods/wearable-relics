@@ -4,14 +4,27 @@
   ],
   "render": [
     {
-      "type": "model",
-      "model_part": "body",
-      "offset": [
-        0,
-        1,
-        1
-      ],
-      "model": "wearablerelics:item/worn_beacon_necklace"
+      "type": "wearablerelics:chestplate_aware",
+      "default": {
+        "type": "model",
+        "model_part": "body",
+        "offset": [
+          0,
+          1,
+          1
+        ],
+        "model": "wearablerelics:item/worn_beacon_necklace"
+      },
+      "over_chestplate": {
+        "type": "model",
+        "model_part": "body",
+        "offset": [
+          0,
+          1.2167,
+          1.425
+        ],
+        "model": "wearablerelics:item/worn_beacon_necklace"
+      }
     }
   ]
 }
