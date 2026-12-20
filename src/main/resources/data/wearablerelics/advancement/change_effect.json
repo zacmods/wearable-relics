@@ -4,37 +4,37 @@
     "retune_haste": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_haste"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_haste"
       }
     },
     "retune_jump_boost": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_jump_boost"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_jump_boost"
       }
     },
     "retune_regeneration": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_regeneration"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_regeneration"
       }
     },
     "retune_resistance": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_resistance"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_resistance"
       }
     },
     "retune_speed": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_speed"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_speed"
       }
     },
     "retune_strength": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/retune_strength"
+        "recipe_id": "wearablerelics:beacon_amulet/retune_strength"
       }
     }
   },

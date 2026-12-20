@@ -14,7 +14,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipes": "wearablerelics:empty_amulet"
+        "recipe": "wearablerelics:empty_amulet"
       }
     }
   },

@@ -4,7 +4,7 @@
     "upgrade": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipes": "wearablerelics:beacon_amulet/upgrade"
+        "recipe_id": "wearablerelics:beacon_amulet/upgrade"
       }
     }
   },
