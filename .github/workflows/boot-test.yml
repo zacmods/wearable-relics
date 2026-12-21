@@ -94,7 +94,7 @@ jobs:
           chmod +x "$GITHUB_WORKSPACE/gradlew"
           "$GITHUB_WORKSPACE/gradlew" -p . classes --console=plain -q
           mkdir -p run
-          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:\"opengl\"\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
           sleep 2
           (timeout -k 30 900 "$GITHUB_WORKSPACE/gradlew" -p . runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &

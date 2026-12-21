@@ -32,6 +32,11 @@ neoForge {
 	runs {
 		client {
 			client()
+			// The CI boot test only has a software (CPU) Vulkan driver, which the strict render validation
+			// that NeoForge turns on in development rejects. Players never run with that validation.
+			if (providers.environmentVariable('CI').isPresent()) {
+				systemProperty 'neoforge.disableRenderPearlValidation', 'true'
+			}
 		}
 		server {
 			server()
