@@ -70,11 +70,10 @@ jobs:
         include:
           - loader: fabric
             project: .
-          - loader: neoforge
-            project: neoforge
-            # NeoForge's dev client skips software Vulkan drivers, so CI has to use OpenGL there.
-            # Data version of this Minecraft release, as written at the top of options.txt.
-            options_version: 5136
+          # No NeoForge client on 26.4: these runners have no GPU, only the CPU Vulkan driver, which
+          # Minecraft 26.4 skips in development runs (NeoForge always counts as one), and 26.4's OpenGL
+          # backend can't open a window on the virtual display. The NeoForge server is still tested above.
+          # Add it back when a version lets it boot (it does on 26.1-26.3).
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -97,13 +96,10 @@ jobs:
           chmod +x "$GITHUB_WORKSPACE/gradlew"
           "$GITHUB_WORKSPACE/gradlew" -p . classes --console=plain -q
           mkdir -p run
-          # Without a version line the game upgrades the file and resets the graphics backend to "default".
-          if [ -n "${{ matrix.options_version }}" ]; then echo "version:${{ matrix.options_version }}" > run/options.txt; else : > run/options.txt; fi
-          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:\"opengl\"\npauseOnLostFocus:false\ntutorialStep:none\n" >> run/options.txt
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > run/options.txt
+          # 32-bit visuals and these extensions let the NeoForge client open an OpenGL window.
           Xvfb :99 -screen 0 1280x720x24+32 +extension GLX +extension RENDER +extension COMPOSITE -ac -noreset > xvfb.log 2>&1 &
           sleep 2
-          glxinfo -B 2>&1 | head -12 || true
-          echo "GLX visuals: $(glxinfo 2>/dev/null | grep -cE '^0x[0-9a-f]+ ')"
           (timeout -k 30 900 "$GITHUB_WORKSPACE/gradlew" -p . runClient --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
           # Resource loading builds every entity renderer, so client mixins on renderers apply here.
           for i in $(seq 1 400); do
@@ -115,10 +111,6 @@ jobs:
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
           pkill -f 'devlaunchinjector|net.neoforged.devlaunch|bootstraplauncher|KnotClient|runClient' || true
           sleep 3
-          echo "---- graphics ----"
-          grep -iE 'graphics backend|graphics device|backend (Vulkan|OpenGL)' client.log || true
-          echo "---- run/options.txt after the run ----"
-          grep -iE 'graphics|^version' run/options.txt || true
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
           echo "---- checks ----"
