@@ -23,8 +23,11 @@ jobs:
         include:
           - loader: fabric
             project: .
+            server_args: --args=--nogui
           - loader: neoforge
             project: neoforge
+            # The NeoForge server run already passes --nogui (neoforge/build.gradle).
+            server_args: ''
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -42,7 +45,7 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           printf 'online-mode=false\n' > run/server.properties
-          (timeout -k 30 600 "$GITHUB_WORKSPACE/gradlew" -p . runServer --args="--nogui" --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
+          (timeout -k 30 600 "$GITHUB_WORKSPACE/gradlew" -p . runServer ${{ matrix.server_args }} --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
           for i in $(seq 1 280); do
             grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' server.log && break
             sleep 2
@@ -105,6 +108,10 @@ jobs:
           ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
           pkill -f 'devlaunchinjector|net.neoforged.devlaunch|bootstraplauncher|KnotClient|runClient' || true
           sleep 3
+          echo "---- graphics ----"
+          grep -iE 'graphics backend|graphics device|backend (Vulkan|OpenGL)' client.log || true
+          echo "---- run/options.txt after the run ----"
+          grep -iE 'graphics|^version' run/options.txt || true
           echo "---- errors and warnings ----"
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin' client.log | head -80 || true
           echo "---- checks ----"
