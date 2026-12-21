@@ -1,7 +1,8 @@
 # Builds both editions on every push and pull request.
 # The finished files appear under the run's "Artifacts" section on GitHub
 # (Actions tab -> latest run):
-#   "Wearable-Relics-jar"     -> the Java (Fabric) mod .jar
+#   "Wearable-Relics-jar"          -> the Java (Fabric) mod .jar
+#   "Wearable-Relics-neoforge-jar" -> the Java (NeoForge) mod .jar
 #   "Wearable-Relics-mcaddon" -> the Bedrock add-on .mcaddon
 
 name: build
@@ -31,6 +32,15 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+      - name: build neoforge
+        run: ./gradlew -p neoforge build
+      - name: capture neoforge build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Wearable-Relics-neoforge-jar
+          path: |
+            neoforge/build/libs/*.jar
+            !neoforge/build/libs/*-sources.jar
       - name: build bedrock add-on
         run: |
           python3 bedrock/build_packs.py . build/bedrock
