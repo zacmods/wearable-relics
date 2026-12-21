@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "wearablerelics"
+version = "${mod_version}"
+displayName = "Wearable Relics"
+authors = "ZacMods"
+iconFile = "assets/wearablerelics/icon.png"
+description = '''
+Turn a Totem of Undying or a Beacon into a wearable amulet. Get their power on the go without giving up a hand or an inventory slot.
+'''
+
+[[dependencies.wearablerelics]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neo_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wearablerelics]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wearablerelics]]
+modId = "trinkets_updated"
+type = "required"
+versionRange = "${trinkets_version_range}"
+ordering = "NONE"
+side = "BOTH"
