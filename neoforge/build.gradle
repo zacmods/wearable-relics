@@ -1,0 +1,88 @@
+// NeoForge build of Wearable Relics. A separate Gradle build from the Fabric one at the top of the repo:
+// run it with `./gradlew -p neoforge build` from the repo root. The jar ends up in neoforge/build/libs/.
+//
+// Textures, models, recipes, advancements and Trinkets slot data are shared with the Fabric build
+// (they come from ../src/main/resources); only the Java code and the mod metadata are NeoForge-specific.
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = 'wearable-relics-neoforge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+	// Trinkets Updated (accessory slots)
+	maven {
+		name = 'Nucleoid'
+		url = 'https://maven.nucleoid.xyz/releases'
+	}
+}
+
+neoForge {
+	version = project.neo_version
+
+	runs {
+		client {
+			client()
+		}
+		server {
+			server()
+			programArgument '--nogui'
+		}
+		configureEach {
+			logLevel = org.slf4j.event.Level.INFO
+		}
+	}
+
+	mods {
+		wearablerelics {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+dependencies {
+	// Trinkets Updated provides the Necklace / Pendant slots. It is one jar for both loaders and
+	// carries its own libraries inside, so only the jar itself is needed here.
+	implementation("eu.pb4:trinkets:${project.trinkets_version}") {
+		transitive = false
+	}
+}
+
+sourceSets.main.resources {
+	srcDir '../src/main/resources'
+	exclude 'fabric.mod.json'
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+	var replaceProperties = [
+			mod_version            : project.mod_version,
+			minecraft_version_range: project.minecraft_version_range,
+			neo_version_range      : project.neo_version_range,
+			trinkets_version_range : project.trinkets_version_range,
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from 'src/main/templates'
+	into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+jar {
+	from('../LICENSE') {
+		rename { "${it}_wearable-relics" }
+	}
+}
