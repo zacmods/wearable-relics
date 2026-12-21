@@ -3,18 +3,22 @@
 By ZacMods. Turns a Totem of Undying or a Beacon into a wearable amulet.
 
 - **Java Edition (Fabric 26.2):** the project at the top of this repo. Amulets go in Trinkets slots. Store text: `CURSEFORGE.md`.
+- **Java Edition (NeoForge 26.2):** the project in `neoforge/`. Same items, recipes and Trinkets slots as the Fabric build, and it shares its textures and data files.
 - **Bedrock Edition (26.60+):** generated from the `bedrock/` folder. Amulets go in armor slots. Store text: `bedrock/CURSEFORGE.md`.
 
 ## Getting the builds
-GitHub builds both editions automatically on every push (the **Actions** tab). Open the latest finished run and download from *Artifacts*:
-- **Wearable-Relics-jar**: contains `wearable-relics-1.0.0+26.2.jar`, the file you upload to CurseForge.
+GitHub builds all of them automatically on every push (the **Actions** tab). Open the latest finished run and download from *Artifacts*:
+- **Wearable-Relics-jar**: contains `wearable-relics-1.0.0+26.2.jar`, the Fabric file you upload to CurseForge.
+- **Wearable-Relics-neoforge-jar**: contains `wearable-relics-neoforge-1.0.0+26.2.jar`, the NeoForge file you upload to CurseForge.
 - **Wearable-Relics-mcaddon**: contains `Wearable-Relics.mcaddon`, the Bedrock add-on for CurseForge or MCPEDL.
 
-To build locally instead, install Java 25 and run `./gradlew build`. The jar ends up in `build/libs/`.
+To build locally instead, install Java 25 and run `./gradlew build` (Fabric; the jar ends up in `build/libs/`) or `./gradlew -p neoforge build` (NeoForge; the jar ends up in `neoforge/build/libs/`).
 
 ## CurseForge upload settings
 - Loader: **Fabric**. Game version: **26.2** (tick every 26.2.x hotfix too). Java: **25**. Environment: **Client and Server**.
 - Relations: Fabric API (Required Dependency), Trinkets Updated (Required Dependency).
+- NeoForge file: Loader: **NeoForge**. Game version: **26.2**. Java: **25**. Environment: **Client and Server**.
+- NeoForge relations: Trinkets Updated (Required Dependency). No Fabric API. Trinkets Updated is one file for both loaders; its 26.2 release works on NeoForge.
 
 ## Bedrock source (`bedrock/`)
 | Path | What it is |
@@ -39,7 +43,21 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 | `src/main/resources/assets/wearablerelics/trinkets/` | How the Beacon Amulet is drawn on the player's chest (the Totem Amulet is only shown beside the hearts; its model is still used by the Bedrock build) |
 | `src/main/resources/data/wearablerelics/advancement/` | Recipe book unlock for the Empty Amulet, and the Wearable Relics advancement tab that teaches the recipes |
 
+## NeoForge project layout (`neoforge/`)
+A separate Gradle build next to the Fabric one. Textures, models, recipes, advancements and the Trinkets slot data come from the shared `src/main/resources`; only these are NeoForge's own:
+
+| Path | What it is |
+|---|---|
+| `neoforge/build.gradle`, `neoforge/gradle.properties` | NeoForge (26.2.0.95) and Trinkets Updated (4.1.1+26.2) versions; which shared files are swapped out |
+| `neoforge/src/main/templates/META-INF/neoforge.mods.toml` | Mod info and dependencies (the NeoForge version of `fabric.mod.json`) |
+| `neoforge/src/main/java/` | The same classes as the Fabric build, using NeoForge's registries and events instead of Fabric API |
+| `neoforge/src/main/resources/data/wearablerelics/recipe/beacon_amulet/upgrade.json` | The Nether Star upgrade, using NeoForge's ingredient type instead of Fabric's |
+
+On NeoForge a Totem Amulet saves you at the moment you would die, after the game has already played the death sound, so you hear that sound just before the totem one. Everything else works the same.
+
 ## Things to test in-game first
+Do these on both the Fabric and the NeoForge jar.
+
 1. Craft an Empty Amulet, then make a Totem Amulet at the Smithing Table with the left slot empty.
 2. Wear it, then die (for example, jump off a tall tower in Survival). You should survive, see the totem animation, and the slot should now hold an Empty Amulet.
 3. Make a Beacon Amulet with each material and check the tooltip and the effect icon. Take it off and the effect should disappear.
@@ -50,13 +68,13 @@ To build it yourself: `python3 bedrock/build_packs.py . build/bedrock`, then zip
 
 ## Minecraft versions
 
-Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for.
+Each jar works with one Minecraft version (and that version's hotfixes, like 26.4.1). The jar name ends in the version it's for. Every branch builds both the Fabric and the NeoForge jar.
 
 | Minecraft | Branch | Jar name ends in |
 |---|---|---|
 | 26.4 | `main` | `+26.4.jar` |
 | 26.3 | `26.3` | `+26.3.jar` |
 
-To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build`.
+To build the 26.3 version, run the build on the `26.3` branch (Actions tab → pick the branch), or check it out and run `./gradlew build` and `./gradlew -p neoforge build`.
 
 When the next Minecraft version comes out, first copy `main` to a branch named after the current version (for example `26.4`), then update `main` to the new version. Players on older versions can keep using the older files on CurseForge.
