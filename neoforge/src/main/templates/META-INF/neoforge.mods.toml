@@ -7,7 +7,7 @@ modId = "wearablerelics"
 version = "${mod_version}"
 displayName = "Wearable Relics"
 authors = "ZacMods"
-logoFile = "assets/wearablerelics/icon.png"
+iconFile = "assets/wearablerelics/icon.png"
 description = '''
 Turn a Totem of Undying or a Beacon into a wearable amulet. Get their power on the go without giving up a hand or an inventory slot.
 '''
