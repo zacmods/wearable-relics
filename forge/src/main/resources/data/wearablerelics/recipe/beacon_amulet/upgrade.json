@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "base": {
+    "type": "wearablerelics:beacon_level",
+    "items": "wearablerelics:beacon_amulet",
+    "level": 1
+  },
+  "addition": "minecraft:nether_star",
+  "result": {
+    "id": "wearablerelics:beacon_amulet",
+    "components": {
+      "wearablerelics:beacon_level": 2
+    }
+  }
+}
