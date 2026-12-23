@@ -11,13 +11,13 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -129,6 +129,6 @@ public final class WearableRelicsClient {
 
 		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP;
 		int y = graphics.guiHeight() - HEARTS_FROM_BOTTOM;
-		graphics.blitSprite(GuiPipeline.TEXTURED, HUD_ICON, x, y, SIZE, SIZE);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HUD_ICON, x, y, SIZE, SIZE);
 	}
 }
