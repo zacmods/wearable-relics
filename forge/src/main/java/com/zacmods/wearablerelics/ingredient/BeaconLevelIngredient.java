@@ -54,5 +54,20 @@ public class BeaconLevelIngredient extends AbstractIngredient {
 			ByteBufCodecs.VAR_INT, i -> i.level,
 			BeaconLevelIngredient::new);
 
-	public static final IIngredientSerializer<BeaconLevelIngredient> SERIALIZER = IIngredientSerializer.simple(CODEC, STREAM_CODEC);
+	public static final IIngredientSerializer<BeaconLevelIngredient> SERIALIZER = new IIngredientSerializer<>() {
+		@Override
+		public MapCodec<? extends BeaconLevelIngredient> codec() {
+			return CODEC;
+		}
+
+		@Override
+		public void write(RegistryFriendlyByteBuf buffer, BeaconLevelIngredient value) {
+			STREAM_CODEC.encode(buffer, value);
+		}
+
+		@Override
+		public BeaconLevelIngredient read(RegistryFriendlyByteBuf buffer) {
+			return STREAM_CODEC.decode(buffer);
+		}
+	};
 }

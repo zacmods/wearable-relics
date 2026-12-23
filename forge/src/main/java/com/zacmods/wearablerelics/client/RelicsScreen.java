@@ -14,8 +14,7 @@ public class RelicsScreen extends AbstractContainerScreen<RelicsMenu> {
 	private static final Identifier TEXTURE = WearableRelics.id("textures/gui/container/relics.png");
 
 	public RelicsScreen(RelicsMenu menu, Inventory inventory, Component title) {
-		super(menu, inventory, title);
-		this.imageHeight = 133;
+		super(menu, inventory, title, 176, 133);
 		this.inventoryLabelY = this.imageHeight - 94;
 	}
 
