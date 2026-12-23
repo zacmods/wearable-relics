@@ -1,7 +1,8 @@
 # Builds both editions on every push and pull request.
 # The finished files appear under the run's "Artifacts" section on GitHub
 # (Actions tab -> latest run):
-#   "Wearable-Relics-jar"     -> the Java (Fabric) mod .jar
+#   "Wearable-Relics-jar"       -> the Java (Fabric) mod .jar
+#   "Wearable-Relics-forge-jar" -> the Java (Forge) mod .jar
 #   "Wearable-Relics-mcaddon" -> the Bedrock add-on .mcaddon
 
 name: build
@@ -31,6 +32,15 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+      - name: build forge
+        run: ./gradlew -p forge build
+      - name: capture forge build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: Wearable-Relics-forge-jar
+          path: |
+            forge/build/libs/*.jar
+            !forge/build/libs/*-sources.jar
       - name: build bedrock add-on
         run: |
           python3 bedrock/build_packs.py . build/bedrock
