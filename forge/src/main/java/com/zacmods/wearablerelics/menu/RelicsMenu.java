@@ -72,7 +72,7 @@ public class RelicsMenu extends AbstractContainerMenu {
 		private final Identifier emptyIcon;
 
 		RelicSlot(Container container, int index, int x, int y, Identifier emptyIcon) {
-			super(container, index, x, y, Slot.Section.EQUIPMENT);
+			super(container, index, x, y);
 			this.emptyIcon = emptyIcon;
 		}
 
