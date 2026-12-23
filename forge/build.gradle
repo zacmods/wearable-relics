@@ -1,0 +1,116 @@
+// Forge build of Wearable Relics. A separate Gradle build from the Fabric one at the top of the repo:
+// run it with `./gradlew -p forge build` from the repo root. The jar ends up in forge/build/libs/.
+//
+// Trinkets Updated (the slot mod the Fabric build uses) has no Forge version, so this build adds its
+// own Necklace and Pendant slots. Textures, models, recipes and advancements are shared with the Fabric
+// build (they come from ../src/main/resources); the Java code, the mod metadata and the files listed in
+// forgeOnlyFiles below are Forge-specific.
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = 'wearable-relics-forge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+		}
+
+		register('client') {
+			// GitHub's runners have no GPU, only a CPU Vulkan driver, which 26.4 skips unless told otherwise.
+			if (System.getenv('CI')) {
+				systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+			}
+		}
+
+		register('server') {
+			args '--nogui'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}")
+	annotationProcessor "net.minecraftforge:eventbus-validator:${project.eventbus_version}"
+}
+
+// Shared with the Fabric build. These shared files are Fabric- or Trinkets-only, or have a Forge copy
+// in forge/src/main/resources under the same path that is used instead.
+var forgeOnlyFiles = [
+		'fabric.mod.json',
+		// Trinkets slot data and render files: this build has its own slots.
+		'data/trinkets/**',
+		'assets/wearablerelics/trinkets/**',
+		// Uses the fabric:components ingredient; the Forge copy uses wearablerelics:beacon_level.
+		'data/wearablerelics/recipe/beacon_amulet/upgrade.json',
+		// Merged with the Forge-only strings below (mergeLang).
+		'assets/wearablerelics/lang/en_us.json',
+]
+
+// The shared English strings plus the Forge-only ones (slot names, key binding, the Relics panel).
+var mergeLang = tasks.register('mergeLang') {
+	var shared = file('../src/main/resources/assets/wearablerelics/lang/en_us.json')
+	var extra = file('src/main/lang/en_us.json')
+	var out = layout.buildDirectory.dir('generated/lang')
+	inputs.files(shared, extra)
+	outputs.dir(out)
+	doLast {
+		var merged = new LinkedHashMap(new JsonSlurper().parse(shared))
+		merged.remove('trinkets.slot.chest.pendant')
+		merged.putAll(new JsonSlurper().parse(extra))
+		var target = out.get().file('assets/wearablerelics/lang/en_us.json').asFile
+		target.parentFile.mkdirs()
+		target.text = JsonOutput.prettyPrint(JsonOutput.toJson(merged)) + '\n'
+	}
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+	var replaceProperties = [
+			mod_version            : project.mod_version,
+			minecraft_version_range: project.minecraft_version_range,
+			forge_version_range    : project.forge_version_range,
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from 'src/main/templates'
+	into layout.buildDirectory.dir('generated/modMetadata')
+}
+
+processResources {
+	from('../src/main/resources') {
+		exclude forgeOnlyFiles
+	}
+	from(mergeLang)
+	from(generateModMetadata)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+jar {
+	from('../LICENSE') {
+		rename { "${it}_wearable-relics" }
+	}
+}

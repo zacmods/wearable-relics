@@ -1,0 +1,8 @@
+{
+  "container.wearablerelics.relics": "Relics",
+  "slot.wearablerelics.necklace": "Necklace",
+  "slot.wearablerelics.pendant": "Pendant",
+  "key.wearablerelics.open_relics": "Open Relics (Necklace and Pendant)",
+  "gui.wearablerelics.relics_button": "Relics: Necklace and Pendant slots",
+  "tooltip.wearablerelics.how_to_wear": "Right-click to wear it, or press %s"
+}
