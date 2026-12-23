@@ -29,7 +29,12 @@ minecraft {
 			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
 		}
 
-		register('client')
+		register('client') {
+			// GitHub's runners have no GPU, only a CPU Vulkan driver, which 26.4 skips unless told otherwise.
+			if (System.getenv('CI')) {
+				systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+			}
+		}
 
 		register('server') {
 			args '--nogui'
