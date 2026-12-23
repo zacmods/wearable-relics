@@ -47,7 +47,7 @@ public final class WearableRelicsClient {
 			SCREENS.register(ModMenus.RELICS.getId().getPath(), () -> RelicsScreen::new);
 
 	public static final KeyMapping OPEN_RELICS = new KeyMapping("key.wearablerelics.open_relics",
-			InputConstants.Type.KEYSYM, InputConstants.KEY_G, KeyMapping.Category.INVENTORY);
+			InputConstants.Type.KEYBOARD, InputConstants.KEY_G, KeyMapping.Category.INVENTORY);
 
 	private static final Identifier HUD_ICON = WearableRelics.id("hud/totem_amulet");
 	/** Same size as a heart. */
