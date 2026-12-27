@@ -60,8 +60,27 @@ public class WearableRelicsClient {
 			return;
 		}
 
-		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP;
+		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP - bracketCounterWidth(player);
 		int y = graphics.guiHeight() - heartsHeight;
 		graphics.blitSprite(GuiPipeline.TEXTURED, ICON, x, y, SIZE, SIZE);
+	}
+
+	/** Armor Brackets' 1-Up Pants draw their own totem and "x3" in the same spot; this mod's icon then goes to their left. */
+	private static final Identifier BRACKET_TOTEMS = Identifier.fromNamespaceAndPath("armorbrackets", "totems");
+
+	/** Width of Armor Brackets' life counter (icon, gap, "x3", gap) while it is showing, otherwise 0. */
+	@SuppressWarnings("unchecked")
+	private static int bracketCounterWidth(Player player) {
+		net.minecraft.core.component.DataComponentType<?> type =
+				net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(BRACKET_TOTEMS);
+		if (type == null) {
+			return 0;
+		}
+		Object lives = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS)
+				.get((net.minecraft.core.component.DataComponentType<Object>) type);
+		if (!(lives instanceof Integer count) || count <= 0) {
+			return 0;
+		}
+		return SIZE + 1 + Minecraft.getInstance().font.width("x" + count) + GAP;
 	}
 }
