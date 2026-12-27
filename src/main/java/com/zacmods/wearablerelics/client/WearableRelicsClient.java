@@ -11,7 +11,10 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -25,6 +28,8 @@ public class WearableRelicsClient implements ClientModInitializer {
 	/** Hearts start 91 px left of the screen's centre; the icon sits one heart-width plus a gap before them. */
 	private static final int HEARTS_LEFT_OFFSET = 91;
 	private static final int GAP = 2;
+	/** Armor Brackets' 1-Up Pants draw their own totem and "x3" in the same spot; this mod's icon then goes to their left. */
+	private static final Identifier BRACKET_TOTEMS = Identifier.fromNamespaceAndPath("armorbrackets", "totems");
 
 	@Override
 	public void onInitializeClient() {
@@ -49,8 +54,22 @@ public class WearableRelicsClient implements ClientModInitializer {
 			return;
 		}
 
-		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP;
+		int x = graphics.guiWidth() / 2 - HEARTS_LEFT_OFFSET - SIZE - GAP - bracketCounterWidth(minecraft, player);
 		int y = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(VanillaHudElements.HEALTH_BAR);
 		graphics.blitSprite(GuiPipeline.TEXTURED, ICON, x, y, SIZE, SIZE);
+	}
+
+	/** Width of Armor Brackets' life counter (icon, gap, "x3", gap) while it is showing, otherwise 0. */
+	@SuppressWarnings("unchecked")
+	private static int bracketCounterWidth(Minecraft minecraft, Player player) {
+		DataComponentType<?> type = BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(BRACKET_TOTEMS);
+		if (type == null) {
+			return 0;
+		}
+		Object lives = player.getItemBySlot(EquipmentSlot.LEGS).get((DataComponentType<Object>) type);
+		if (!(lives instanceof Integer count) || count <= 0) {
+			return 0;
+		}
+		return SIZE + 1 + minecraft.font.width("x" + count) + GAP;
 	}
 }
